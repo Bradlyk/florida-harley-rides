@@ -26,6 +26,13 @@
           frame.style.height = height + 'px';
           self.style.height = height + 'px';
           self.style.minHeight = height + 'px';
+          // Wix keeps the editor's box height as a minimum on the wrappers; release it so the page can shrink.
+          var node = self.parentElement;
+          while (node && node !== document.body) {
+            if ((parseFloat(getComputedStyle(node).minHeight) || 0) > height) node.style.minHeight = '0px';
+            if (node.tagName === 'SECTION') break;
+            node = node.parentElement;
+          }
         }
         // A new page opened inside the guide: if the reader has scrolled past the top of the guide, bring the top back into view.
         if (event.data.fhrTop && self.getBoundingClientRect().top < 0) {
