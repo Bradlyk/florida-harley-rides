@@ -11,7 +11,9 @@
       this.style.display = 'block';
       this.style.width = '100%';
       var frame = (this.frame = document.createElement('iframe'));
-      frame.src = this.getAttribute('src') || DEFAULT_SRC;
+      // Ask for a fresh copy of the guide every couple of minutes so new edits show up without a hard refresh.
+      var base = this.getAttribute('src') || DEFAULT_SRC;
+      frame.src = base + (base.indexOf('?') < 0 ? '?' : '&') + 'v=' + Math.floor(Date.now() / 120000);
       frame.title = 'Florida Harley Rides';
       frame.setAttribute('scrolling', 'no');
       frame.setAttribute('allow', 'web-share; clipboard-write');
