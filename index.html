@@ -57,6 +57,8 @@ main{padding:20px 20px 48px}
 .page .pad{padding:20px}
 .page h2{font-size:clamp(26px,5vw,38px);color:var(--navy);line-height:1.15}
 .lede{font-size:18px;max-width:65ch;margin:10px 0 0}
+.info{display:block;max-width:520px;margin:22px 0 6px;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,46,93,.18)}
+.info img{display:block;width:100%;height:auto}
 .facts{margin:0;padding-left:20px;max-width:65ch;display:flex;flex-direction:column;gap:6px}
 .stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin:16px 0 0;font-variant-numeric:tabular-nums}
 .stats b{display:block;font:bold 26px var(--display);color:var(--navy)}
@@ -230,6 +232,7 @@ const fig=k=>PH[k]?`<figure><img loading="lazy" src="${PH[k]}" alt="${CAP[k]}"><
 const timeLabel=r=>{const h=r.hr;if(!/\d/.test(h))return h;if(/[a-z]/i.test(h)){const m=h.match(/^(\D*)([\d.–]+)(.*)$/);return m[1]+m[2]+' Hr'+m[3]}return h+' Hr '+r.mk};
 if(PH.hero)document.querySelector('header').style.backgroundImage=`linear-gradient(90deg,rgba(0,46,93,.93) 0%,rgba(0,46,93,.78) 45%,rgba(0,46,93,.3) 100%),url(${PH.hero})`;
 // t: when it rides well. mk: what the mileage measures. s: ordered waypoints after Stuart. w: Wikipedia articles used for photos. e: lunch stop ids.
+const INFO={"temple-sugarloaf":["https://static.wixstatic.com/media/a3f556_0b3f15d3eca0409883e819ee52d7b3d5~mv2.jpg","Sugarloaf Mountain infographic: 312 feet, the highest peak on the Florida peninsula"]};
 const RIDES=[
 {id:'lone-cabbage',n:'Lone Cabbage Fish Camp',t:['Day','Overnight'],mi:'115–130',mk:'One Way',hr:'3–3.5',sort:118,s:['Fort Pierce','Vero Beach','Sebastian','Melbourne','Cocoa','Lone Cabbage Fish Camp, 8199 State Road 520, Cocoa'],d:'Up the Indian River to Cocoa, then west on SR 520 to an Old Florida fish camp on the St. Johns River. Gator bites, catfish, airboat rides from the dock and live music on weekends.',w:['St. Johns River','Cocoa, Florida'],e:['lonecabbage','earls','hirams','littlejim','americanicon','squidlips','sebtiki','oldfishhouse','chubbymullet'],links:[['Lone Cabbage Reviews','https://www.tripadvisor.com/Restaurant_Review-g34144-d526905-Reviews-Lone_Cabbage_Fish_Camp-Cocoa_Brevard_County_Florida.html']],note:'Possible ride. Mileage is a rough estimate and makes for a long day, so think about an overnight. The parking surface is not confirmed, so ask before taking the group.'},
 {id:'space-coast',n:'Space Coast & Kennedy Space Center',t:['Overnight'],mi:'125–140',mk:'One Way',hr:'3.5–4',sort:128,s:['Vero Beach','Sebastian Inlet State Park','Melbourne Beach','Cocoa Beach Pier, Cocoa Beach','Port Canaveral','Kennedy Space Center Visitor Complex, Merritt Island'],d:'A1A along the barrier island from Vero Beach to Cocoa Beach, then on to the Kennedy Space Center Visitor Complex for Space Shuttle Atlantis, the Saturn V and the Rocket Garden. Around it are the Cocoa Beach Pier, Exploration Tower and Jetty Park at Port Canaveral, and Space View Park and the American Space Museum in Titusville.',w:['Kennedy Space Center Visitor Complex','Cocoa Beach, Florida'],e:['lonecabbage','waldos','oceangrill'],links:[['Kennedy Space Center','https://www.kennedyspacecenter.com'],['Hours','https://www.kennedyspacecenter.com/info/plan-your-visit/hours-of-operation/']],note:'Possible ride. The visitor complex needs a full day, so stay overnight in Cocoa Beach. It opens at 9 AM and closes at 5 PM most of the year. Late 2026 prices were $77 for adults and $5 for motorcycle parking. On big launch days entry can be limited to launch ticket holders. Mileage is a rough estimate.'},
@@ -544,6 +547,7 @@ function rideDetail(r){
       <p class="mapnote">The map asks Google to avoid highways. Google may still reroute, so check the turns before you roll.</p>
       <p class="mapnote">On an Indian? Tap Download GPX, then import the file on the Ride Command website or in the Indian Motorcycle app and send it to the bike. Or tap Google Maps to follow the route on your phone.</p>
       <p class="mapnote" id="gpxnote" aria-live="polite"></p>
+      ${INFO[r.id]?`<a class="info" href="${INFO[r.id][0]}" target="_blank" rel="noopener"><img loading="lazy" src="${INFO[r.id][0]}" alt="${esc(INFO[r.id][1])}"></a><p class="mapnote">Tap the picture to open it full size. The photo in it is an illustration, not the actual hill.</p>`:''}
       ${(r.facts||[]).map(f=>`<h3>${esc(f[0])}</h3><ul class="facts">${f[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
       <h3>The Route</h3>
       <ol class="route"><li class="home">Stuart</li>${r.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
