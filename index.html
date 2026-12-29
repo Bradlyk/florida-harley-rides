@@ -584,15 +584,15 @@ function eventsView(){
   const today=iso(new Date()),y=calMonth.getFullYear(),m=calMonth.getMonth(),days=new Date(y,m+1,0).getDate();
   const cells=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dow">${d}</div>`);
   for(let i=0;i<calMonth.getDay();i++)cells.push('<div></div>');
-  for(let d=1;d<=days;d++){const k=iso(new Date(y,m,d));cells.push(`<div class="day ${k===today?'today':''}"><b>${d}</b>${EVENTS.map((e,i)=>e.d<=k&&(e.e||e.d)>=k?`<button class="${e.status==='Expected'?'expected':e.type==='Music'?'music':''}" data-ev="${i}" title="${esc(e.n)}">${esc(e.n)}</button>`:'').join('')}</div>`)}
+  for(let d=1;d<=days;d++){const k=iso(new Date(y,m,d));cells.push(`<div class="day ${k===today?'today':''}"><b>${d}</b>${EVENTS.map((e,i)=>e.d<=k&&(e.e||e.d)>=k?`<button class="${e.status==='Expected'||e.status==='Unverified'?'expected':e.type==='Music'?'music':''}" data-ev="${i}" title="${esc(e.n)}">${esc(e.n)}</button>`:'').join('')}</div>`)}
   const up=EVENTS.map((e,i)=>({e,i})).filter(x=>(x.e.e||x.e.d)>=today);
   app.innerHTML=`<div class="monthbar"><button class="btn ghost" id="prevm">← Previous</button><h2>${calMonth.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h2><button class="btn ghost" id="nextm">Next →</button></div>
   <div class="cal">${cells.join('')}</div>
   <h2 class="sec">Coming Up</h2>
-  <ul class="list">${up.map(({e,i})=>`<li class="ev" id="ev${i}"><div class="tags"><span class="tag">${e.type==='Music'?'Live Music':'Bike Event'}</span><span class="tag ${e.status==='Confirmed'?'done':e.status==='Expected'?'est':''}">${e.status}</span></div>
+  <ul class="list">${up.map(({e,i})=>`<li class="ev" id="ev${i}"><div class="tags"><span class="tag">${e.type==='Music'?'Live Music':'Bike Event'}</span><span class="tag ${e.status==='Confirmed'?'done':e.status==='Expected'||e.status==='Unverified'?'est':''}">${e.status}</span></div>
     <h3>${esc(e.n)}${newTag(e)}</h3><p class="when">${whenText(e)}</p><p>${esc(e.where)}. ${esc(e.note)}</p>
     <div class="actions three"><a class="btn" href="${routeUrl([e.q])}" target="_blank" rel="noopener">Directions<span class="lg"> From Stuart</span></a><a class="btn ghost" href="${e.src}" target="_blank" rel="noopener">Event Page</a>${e.ride?`<a class="btn ghost" href="#ride-${e.ride}"><span class="lg">See the </span>Ride</a>`:''}${e.stop?`<a class="btn ghost" href="#stop-${e.stop}"><span class="lg">About the </span>Venue</a>`:''}<button class="btn ghost" data-ics="${i}"><span class="lg">Add to </span>Calendar</button><button class="btn ghost" data-share="${i}">Share</button></div></li>`).join('')||'<li class="ev">Nothing coming up yet.</li>'}</ul>
-  <p class="mapnote">Confirmed means the organizer or venue lists it. Per Artist means it is on his own posted schedule but not on a venue page. Expected is a usual slot nobody has posted yet. New marks anything added in the last 30 days.</p>`;
+  <p class="mapnote">Confirmed means the organizer or venue lists it. Per Artist means it is on his own posted schedule but not on a venue page. Expected is a usual slot nobody has posted yet. Unverified means we found it listed somewhere but not on the organizer’s or venue’s own page, so check before you ride. New marks anything added in the last 30 days.</p>`;
   document.getElementById('prevm').onclick=()=>{calMonth.setMonth(calMonth.getMonth()-1);eventsView()};
   document.getElementById('nextm').onclick=()=>{calMonth.setMonth(calMonth.getMonth()+1);eventsView()};
   app.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{const el=document.getElementById('ev'+b.dataset.ev);if(el)el.scrollIntoView({behavior:'smooth',block:'center'})});
@@ -609,9 +609,9 @@ async function shareEvent(e,btn){
 }
 function ralliesList(){
   const today=iso(new Date());
-  const sec=far=>`<ul class="list">${RALLIES.filter(r=>!!r.far===far&&r.e>=today).map(r=>`<li><a class="row" href="#rally-${r.id}"><h3>${esc(r.n)}${newTag(r)}</h3><div class="mi"><b>${r.dates}</b><small>${r.frm} From Stuart</small>${r.wx?`<small class="hrs">Typical ${wxShort(r)}</small>`:''}</div><div class="tags">${RICH[r.id]?'<span class="tag done">Full Guide</span>':''}${r.pending?'<span class="tag est">Dates Pending</span>':''}</div><p>${esc(r.where)}. ${esc(r.status)}.</p></a></li>`).join('')}</ul>`;
+  const sec=far=>`<ul class="list">${RALLIES.filter(r=>!!r.far===far&&r.e>=today).map(r=>`<li><a class="row" href="#rally-${r.id}"><h3>${esc(r.n)}${newTag(r)}</h3><div class="mi"><b>${r.dates}</b><small>${r.frm} From Stuart</small>${r.wx?`<small class="hrs">Typical ${wxShort(r)}</small>`:''}</div><div class="tags">${RICH[r.id]?'<span class="tag done">Full Guide</span>':''}${r.pending?'<span class="tag est">Dates Pending</span>':''}${r.unv?'<span class="tag est">Unverified</span>':''}</div><p>${esc(r.where)}. ${esc(r.status)}.</p></a></li>`).join('')}</ul>`;
   app.innerHTML=`<h2 class="sec first">Within About 5 Hours</h2>${sec(false)}<h2 class="sec">Major Rallies Farther Out</h2>${sec(true)}
-  <p class="mapnote">Drive times are rough highway estimates. Each rally says where its dates came from, so check before booking. Typical is the average high and low for that month, from NOAA normals. New marks anything added in the last 30 days. Florida Nature Coast Bike Fest in Inverness is reported canceled for 2027.</p>`;
+  <p class="mapnote">Drive times are rough highway estimates. Each rally says where its dates came from, so check before booking. Typical is the average high and low for that month, from NOAA normals. Unverified means the dates are not on the organizer’s own site yet. New marks anything added in the last 30 days. Florida Nature Coast Bike Fest in Inverness is reported canceled for 2027.</p>`;
 }
 function rallyDetail(r){
   const x=RICH[r.id]||{},stops=x.route||[r.q],city=r.q.split(', ').slice(-2).join(', '),ev={d:r.s,e:r.e===r.s?'':r.e,n:r.n,q:r.q,where:r.where,status:r.status,note:r.detail||x.about||'',src:r.url};
@@ -620,7 +620,7 @@ function rallyDetail(r){
   <article class="page">
     <iframe class="map" loading="lazy" title="Route Map to ${esc(r.n)}" src="${routeUrl(stops,true,r.far)}"></iframe>
     <div class="pad">
-      <div class="tags"><span class="tag">${r.far?'Major Rally':'Weekend Ride'}</span>${r.pending?'<span class="tag est">Dates Pending</span>':''}</div>
+      <div class="tags"><span class="tag">${r.far?'Major Rally':'Weekend Ride'}</span>${r.pending?'<span class="tag est">Dates Pending</span>':''}${r.unv?'<span class="tag est">Unverified</span>':''}</div>
       <h2>${esc(r.n)}</h2>
       <p class="lede">${esc(x.about||r.detail||'')}</p>
       <div class="stats"><div><b>${r.dates}</b><small>2027</small></div><div><b>${r.frm}</b><small>From Stuart by Highway</small></div>${r.wx?`<div><b>${wxShort(r)}</b><small>Typical High and Low</small></div>`:''}</div>

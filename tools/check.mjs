@@ -36,7 +36,7 @@ d.EVENTS.forEach((e, i) => {
   if (!isTime(e.st) || !isTime(e.en)) errs.push(at + 'bad st/en');
   for (const k of ['n', 'where', 'q', 'note']) if (!text(e[k])) errs.push(at + 'bad ' + k);
   if (!['Bike', 'Music'].includes(e.type)) errs.push(at + 'bad type');
-  if (!['Confirmed', 'Per Artist', 'Expected'].includes(e.status)) errs.push(at + 'bad status');
+  if (!['Confirmed', 'Per Artist', 'Expected', 'Unverified'].includes(e.status)) errs.push(at + 'bad status');
   if (!isUrl(e.src)) errs.push(at + 'bad src');
   if (e.add !== undefined && !isDate(e.add)) errs.push(at + 'bad add');
   if (e.stop && !stopIds.has(e.stop)) errs.push(at + 'unknown stop ' + e.stop);
