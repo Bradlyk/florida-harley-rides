@@ -2,6 +2,14 @@
 
 A weekly scheduled task searches for new bike events, live music and rallies and adds them to the guide with a New tag. Each run adds one entry below, newest first, listing what changed and the page each item came from.
 
+## 2026-12-29
+
+Added by hand from a flyer Brad sent.
+
+### Added
+
+- 2027-01-05 Tuesday Bike Night at Ocean Republic Brewing, Stuart. Verified (Treasure Coast Harley-Davidson flyer). https://treasurecoasthd.com/events
+
 ## 2026-12-28
 
 24 events and 1 rally added, nothing changed.
