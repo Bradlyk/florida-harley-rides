@@ -2,6 +2,14 @@
 
 A weekly scheduled task searches for new bike events, live music and rallies and adds them to the guide with a New tag. Each run adds one entry below, newest first, listing what changed and the page each item came from.
 
+## 2026-12-31
+
+Added by hand from a Facebook post Brad sent.
+
+### Added
+
+- 2027-01-30 South Florida Cannon Ball Run, Cafe 27, Southwest Ranches. Verified (organizer’s post). https://www.riderslife4me.org/cannon-ball-run-registration
+
 ## 2026-12-29
 
 Added by hand from a flyer Brad sent.
